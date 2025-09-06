@@ -1,0 +1,69 @@
+flowchart TD
+    A[Landing Page] --> B{User Action}
+    B -->|Sign Up| C[Registration Form]
+    B -->|Sign In| D[Login Form]
+    
+    C --> E[Email Verification Required]
+    E --> F[Check Email & Verify]
+    F --> G[Verification Success]
+    G --> H[Dashboard]
+    
+    D --> I{Login Attempt}
+    I -->|Success| H[Dashboard]
+    I -->|Failed| J[Error Message]
+    J --> D
+    I -->|Forgot Password| K[Password Reset]
+    K --> L[Reset Email Sent]
+    L --> D
+    
+    H --> M{Navigate To}
+    M -->|View Stats| N[Personal Statistics]
+    M -->|Log Workout| O[Workout Logger]
+    M -->|Profile| P[Profile & Settings]
+    
+    N --> Q[Weekly/Monthly Progress]
+    Q --> R[Charts & Analytics]
+    R --> H
+    
+    O --> S{Workout Action}
+    S -->|Add New| T[Create Workout Form]
+    S -->|Edit Existing| U[Edit Workout Form]
+    S -->|Delete| V[Confirm Deletion]
+    S -->|View List| W[Workout History]
+    
+    T --> X[Add Exercises]
+    X --> Y[Set Details: Sets/Reps/Weight]
+    Y --> Z[Save Workout]
+    Z --> O
+    
+    U --> AA[Modify Exercise Details]
+    AA --> Z
+    
+    V --> BB{Confirm Delete}
+    BB -->|Yes| CC[Workout Deleted]
+    BB -->|No| O
+    CC --> O
+    
+    W --> S
+    
+    P --> DD{Settings Action}
+    DD -->|Update Profile| EE[Edit Profile Form]
+    DD -->|Change Password| FF[Password Change Form]
+    DD -->|Preferences| GG[App Settings]
+    DD -->|Logout| HH[Return to Landing]
+    
+    EE --> II[Save Profile Changes]
+    II --> P
+    
+    FF --> JJ[Update Password]
+    JJ --> P
+    
+    GG --> KK[Update Preferences]
+    KK --> P
+    
+    HH --> A
+    
+    style A fill:#e1f5fe
+    style H fill:#c8e6c9
+    style O fill:#fff3e0
+    style P fill:#fce4ec
